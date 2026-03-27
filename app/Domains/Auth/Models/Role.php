@@ -38,10 +38,7 @@ class Role extends SpatieRole
         return RoleFactory::new();
     }
 
-    public function roleUsers(): HasMany
-    {
-        return $this->hasMany(User::class);
-    }
+
 
     /**
      * Define a method to get the count of users assigned to this role.

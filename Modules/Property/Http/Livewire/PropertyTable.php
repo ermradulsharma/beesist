@@ -65,7 +65,7 @@ class PropertyTable extends DataTableComponent
                 return '<a href="'.$propertyUrl.'" target="_blank"><img src="'.$imageSrc.'" alt="'.$row->name.'" class="card-img" style="width: 44px; min-width: 50px;"></a>';
             })->html(),
             Column::make(__('ID'), 'id')->sortable()->hideIf(true),
-            Auth::user()->hasRole('Property Manager') ? Column::make(__('Assign To'), 'prop_agents')->format(function ($value, $row) {
+            Auth::user()->isManager() ? Column::make(__('Assign To'), 'prop_agents')->format(function ($value, $row) {
                 return $row->agentDetail->name ?? '';
             })->searchable() : Column::make(__('Managed By'))->label(function ($row) {
                 return $row->userEntity->userDetails->name ?? '';
@@ -119,11 +119,13 @@ class PropertyTable extends DataTableComponent
 
                 return Property::whereIn('id', $entityIds);
             }
-            if ($this->account_id && $user->hasRole('Property Owner')) {
+            if ($this->account_id && $user->isOwner()) {
                 return Property::where('user_id', $this->account_id);
-            } elseif ($user->hasRole('Agent')) {
+            } elseif ($user->isAgent()) {
                 return Property::whereIn('prop_agents', [$user->id]);
             }
+
+            return Property::query()->whereRaw('1 = 0'); // Fallback: empty result
         }
     }
 }

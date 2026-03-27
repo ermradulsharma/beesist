@@ -84,9 +84,11 @@ class PropertyQuestionTable extends DataTableComponent
 
                 return $query->whereIn('property_id', $entityIds);
             }
-            if ($user->hasRole('Agent')) {
+            if ($user->isAgent()) {
                 return $query->whereIn('agents', [$user->id]);
             }
+
+            return $query->whereRaw('1=0');
         }
     }
 

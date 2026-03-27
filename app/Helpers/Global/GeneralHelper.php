@@ -10,7 +10,26 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Modules\Leads\Entities\UserEntity;
 use Modules\Property\Entities\Media;
+use Illuminate\Support\Facades\Auth;
 use Modules\Property\Entities\ShowingApplication;
+
+if (! function_exists('changePassword')) {
+    /**
+     * Generate the standard password validation rules.
+     */
+    function changePassword()
+    {
+        return [
+            'confirmed',
+            \Illuminate\Validation\Rules\Password::min(8)
+                ->letters()
+                ->mixedCase()
+                ->numbers()
+                ->symbols()
+                ->uncompromised(),
+        ];
+    }
+}
 
 if (! function_exists('appName')) {
     /**
@@ -46,17 +65,18 @@ if (! function_exists('homeRoute')) {
      */
     function homeRoute()
     {
-        if (auth()->check()) {
-            if (auth()->user()->isAdmin()) {
+        if (Auth::check()) {
+            $user = Auth::user();
+            if ($user->isAdmin()) {
                 return 'admin.dashboard';
             }
-            if (auth()->user()->isUser()) {
-                if (Auth::user()->hasRole('Agent')) {
+            if ($user->isUser()) {
+                if ($user->isAgent()) {
                     return 'agent.dashboard';
-                } elseif (Auth::user()->hasRole('Property Owner')) {
+                } elseif ($user->isOwner()) {
                     return 'owner.dashboard';
-                } elseif (Auth::user()->hasRole('Property Manager')) {
-                    if (Auth::user()->subscriptions()->active()->count() == '0') {
+                } elseif ($user->isManager()) {
+                    if ($user->subscriptions()->active()->count() == '0') {
                         return 'frontend.price';
                     } else {
                         return 'manager.dashboard';
@@ -573,15 +593,16 @@ if (! function_exists('rolebased')) {
     {
         $role = 'user';
         if (Auth::check()) {
-            if (Auth::user()->hasRole('Administrator')) {
+            $user = Auth::user();
+            if ($user->hasAllAccess()) {
                 $role = 'admin';
-            } elseif (Auth::user()->hasRole('Property Manager')) {
+            } elseif ($user->isManager()) {
                 $role = 'manager';
-            } elseif (Auth::user()->hasRole('Property Owner')) {
+            } elseif ($user->isOwner()) {
                 $role = 'owner';
-            } elseif (Auth::user()->hasRole('Tenant')) {
+            } elseif ($user->isTenant()) {
                 $role = 'tenant';
-            } elseif (Auth::user()->hasRole('Agent')) {
+            } elseif ($user->isAgent()) {
                 $role = 'agent';
             }
         }

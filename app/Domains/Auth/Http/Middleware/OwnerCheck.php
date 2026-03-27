@@ -1,7 +1,5 @@
 <?php
 
-// namespace App\Http\Middleware;
-
 namespace App\Domains\Auth\Http\Middleware;
 
 use Closure;
@@ -18,7 +16,7 @@ class OwnerCheck
      */
     public function handle(Request $request, Closure $next)
     {
-        if ($request->user() && $request->user()->hasRole('Property Owner')) {
+        if ($request->user() && $request->user()->isOwner()) {
             return $next($request);
         }
 

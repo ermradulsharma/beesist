@@ -56,7 +56,7 @@ class ResetPasswordController
                     'max:100',
                     new UnusedPassword(request('email')),
                 ],
-                Password::changePassword(request('email'))
+                changePassword(request('email'))
             ),
         ];
     }

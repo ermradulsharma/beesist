@@ -47,17 +47,17 @@ class RoleEventListener
     {
         $events->listen(
             RoleCreated::class,
-            'App\Domains\Auth\Listeners\RoleEventListener@onCreated'
+            [self::class, 'onCreated']
         );
 
         $events->listen(
             RoleUpdated::class,
-            'App\Domains\Auth\Listeners\RoleEventListener@onUpdated'
+            [self::class, 'onUpdated']
         );
 
         $events->listen(
             RoleDeleted::class,
-            'App\Domains\Auth\Listeners\RoleEventListener@onDeleted'
+            [self::class, 'onDeleted']
         );
     }
 }

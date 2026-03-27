@@ -16,10 +16,10 @@ class AgentCheck
      */
     public function handle(Request $request, Closure $next)
     {
-        if ($request->user() && $request->user()->hasRole('Agent')) {
+        if ($request->user() && $request->user()->isAgent()) {
             return $next($request);
         }
 
-        return redirect()->route('frontend.index')->withFlashDanger(__('You do not have access to do that. Agent'));
+        return redirect()->route('frontend.index')->withFlashDanger(__('You do not have access to do that.'));
     }
 }

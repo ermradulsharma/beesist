@@ -95,7 +95,7 @@ class ShowingController extends Controller
                             $show = PropertyShowing::create($data);
                             if (Auth::check() && (Auth::user()->hasManagerAccess() || Auth::user()->hasAllAccess())) {
                                 userEntity(Auth::user()->id, 'propertyShowing', $show->id);
-                            } elseif (Auth::check() && Auth::user()->hasRole('Agent')) {
+                            } elseif (Auth::check() && Auth::user()->isAgent()) {
                                 $account_id = UserEntity::where(['entity_key' => 'property', 'entity_value' => $show->prop_id])->first()->account_id;
                                 userEntity($account_id, 'propertyShowing', $show->id);
                             }
@@ -159,7 +159,7 @@ class ShowingController extends Controller
                             // User Entity
                             if (Auth::check() && (Auth::user()->hasManagerAccess() || Auth::user()->hasAllAccess())) {
                                 userEntity(Auth::user()->id, 'propertyShowing', $showing->id);
-                            } elseif (Auth::check() && Auth::user()->hasRole('Agent')) {
+                            } elseif (Auth::check() && Auth::user()->isAgent()) {
                                 $account_id = UserEntity::where(['entity_key' => 'property', 'entity_value' => $showing->prop_id])->first()->account_id;
                                 userEntity($account_id, 'propertyShowing', $showing->id);
                             }
@@ -764,9 +764,9 @@ class ShowingController extends Controller
         if (Auth::user()->hasManagerAccess()) {
             $entityIds = UserEntity::where(['account_id' => Auth::user()->id, 'entity_key' => 'property'])->pluck('entity_value');
             $propertyObjs->whereIn('id', $entityIds);
-        } elseif (Auth::user()->hasRole('Agent')) {
+        } elseif (Auth::user()->isAgent()) {
             $propertyObjs->whereIn('prop_agents', [Auth::user()->id]);
-        } elseif (Auth::user()->hasRole('Property Owner')) {
+        } elseif (Auth::user()->isOwner()) {
             $propertyObjs->whereIn('user_id', [Auth::user()->id]);
         }
         $properties = $propertyObjs->where('status', '1')->select('id', 'title', 'user_id', 'address')->orderBy('title', 'ASC')->get();

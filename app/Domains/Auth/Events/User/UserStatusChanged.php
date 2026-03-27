@@ -3,6 +3,8 @@
 namespace App\Domains\Auth\Events\User;
 
 use App\Domains\Auth\Models\User;
+use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
 /**
@@ -10,14 +12,21 @@ use Illuminate\Queue\SerializesModels;
  */
 class UserStatusChanged
 {
-    use SerializesModels;
+    use Dispatchable, InteractsWithSockets, SerializesModels;
 
+    /**
+     * @var User
+     */
     public $user;
 
+    /**
+     * @var int
+     */
     public $status;
 
     /**
-     * UserStatusChanged constructor.
+     * @param  User  $user
+     * @param  int  $status
      */
     public function __construct(User $user, $status)
     {

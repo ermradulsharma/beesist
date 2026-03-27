@@ -188,7 +188,7 @@ class TenantAgreementController extends Controller
             if (empty($request->user_id)) {
                 $userexist = User::where('email', $request->tenants_data['t1_email'])->first();
                 if ($userexist) {
-                    $checkRole = $userexist->hasRole('Tenant');
+                    $checkRole = $userexist->isTenant();
                     if (! $checkRole) {
                         $userexist->syncRoles(['Tenant']);
                     }

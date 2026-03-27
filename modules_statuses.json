@@ -4,5 +4,6 @@
     "Property": true,
     "Leads": true,
     "Tenant": true,
-    "RentalApplication": true
+    "RentalApplication": true,
+    "Blog": true
 }

@@ -48,6 +48,14 @@ trait UserMethod
     }
 
     /**
+     * Check if the user is an Owner.
+     */
+    public function isOwner(): bool
+    {
+        return $this->hasRole(config('boilerplate.access.role.owner'));
+    }
+
+    /**
      * Check if the user is an Agent.
      */
     public function isTenant(): bool
@@ -71,6 +79,11 @@ trait UserMethod
     public function hasAgentAccess(): bool
     {
         return $this->isAgent() && $this->hasRole(config('boilerplate.access.role.agent'));
+    }
+
+    public function hasOwnerAccess(): bool
+    {
+        return $this->isOwner() && $this->hasRole(config('boilerplate.access.role.owner'));
     }
 
     public function hasTenantAccess(): bool

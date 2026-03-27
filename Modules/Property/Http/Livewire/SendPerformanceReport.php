@@ -80,11 +80,13 @@ class SendPerformanceReport extends DataTableComponent
 
                 return $this->model::whereIn('property_id', $entityIds);
             }
-            if ($user->hasRole('Agent')) {
+            if ($user->isAgent()) {
                 $propertyIds = Property::where('prop_agents', $user->id)->pluck('id');
 
                 return $this->model::whereIn('property_id', $propertyIds);
             }
+
+            return $this->model::query()->whereRaw('1=0');
         }
     }
 }

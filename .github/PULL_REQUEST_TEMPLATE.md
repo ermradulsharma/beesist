@@ -1,10 +1,24 @@
-# Pull Request Details
-
 ## Description
 
-Please include a summary of the change and which issue is fixed. If this involves a new module or changes to an existing one, please specify which modules are affected.
+<!-- Summarize this PR in 2-3 sentences. What does it do and why? -->
 
-Affected Modules:
+Closes # <!-- Link related issue: Closes #123 -->
+
+---
+
+## Type of Change
+
+- [ ] 🐛 Bug fix (non-breaking change that fixes an issue)
+- [ ] ✨ New feature (non-breaking change that adds functionality)
+- [ ] 💥 Breaking change (fix or feature that causes existing functionality to change)
+- [ ] 🗄️ Database migration (add/modify schema)
+- [ ] ♻️ Refactor (no functional change, code quality improvement)
+- [ ] 📝 Documentation only
+- [ ] 🔧 Build / CI / Dependency update
+
+---
+
+## Affected Module(s)
 
 - [ ] Property
 - [ ] RentalApplication
@@ -12,33 +26,48 @@ Affected Modules:
 - [ ] Tenant
 - [ ] FormBuilder
 - [ ] Cms
-- [ ] Other: \***\*\_\_\*\***
+- [ ] Blog
+- [ ] Auth (core domain)
+- [ ] Other: ________
 
-Fixes # (issue)
+---
 
-## Type of change
+## Changes Made
 
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] Migration (this PR contains database schema changes)
-- [ ] This change requires a documentation update
+<!-- List the key changes at a high level -->
+
+- 
+- 
+- 
+
+---
 
 ## How Has This Been Tested?
 
-Please describe the tests that you ran to verify your changes.
+- [ ] Feature tests added / updated (`php artisan test --filter=...`)
+- [ ] Unit tests added / updated
+- [ ] Manual verification — Admin portal
+- [ ] Manual verification — Manager portal
+- [ ] Manual verification — Agent / Owner / Tenant portal
+- [ ] No tests required (documentation / build change)
 
-- [ ] Feature Tests
-- [ ] Unit Tests
-- [ ] Manual browser verification (specify portals: Admin/Manager/Agent/Owner)
+---
+
+## Database Changes
+
+- [ ] No migration required
+- [ ] Migration added and is **reversible** (`down()` method implemented)
+- [ ] Seeder added / updated
+
+---
 
 ## Checklist
 
-- [ ] My code follows the style guidelines of this project (`php-cs-fixer` run)
-- [ ] I have performed a self-review of my own code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings
-- [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing tests pass locally with my changes
-- [ ] Database migrations are reversible and tested
+- [ ] Code follows PSR-12 standard (`vendor/bin/pint` run locally)
+- [ ] I have performed a self-review of my changes
+- [ ] Complex logic is commented with clear explanations
+- [ ] Corresponding documentation updated (`README.md`, `CHANGELOG.md`, docblocks)
+- [ ] No new warnings or errors introduced
+- [ ] All existing tests pass locally (`php artisan test`)
+- [ ] No hardcoded credentials, keys, or environment-specific values
+- [ ] Module coupling is avoided — cross-module communication uses Events or Services

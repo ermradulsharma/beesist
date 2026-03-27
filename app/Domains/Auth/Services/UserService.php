@@ -221,7 +221,7 @@ class UserService extends BaseService
      */
     public function mark(User $user, $status): User
     {
-        if ($status === 0 && auth()->id() === $user->id) {
+        if ($status === 0 && Auth::id() === $user->id) {
             throw new GeneralException(__('You can not do that to yourself.'));
         }
 
@@ -243,7 +243,7 @@ class UserService extends BaseService
      */
     public function delete(User $user): User
     {
-        if ($user->id === auth()->id()) {
+        if ($user->id === Auth::id()) {
             throw new GeneralException(__('You can not delete yourself.'));
         }
         if ($this->deleteById($user->id)) {
@@ -309,7 +309,7 @@ class UserService extends BaseService
 
                 return true;
             }
-        } catch (\Exception $th) {
+        } catch (Exception $e) {
             Log::error($e->getMessage().'line No '.$e->getLine());
             DB::rollBack();
 
@@ -323,7 +323,7 @@ class UserService extends BaseService
     {
         return $this->model::create([
             'uuid' => Str::uuid(),
-            'type' => $data['type'] ?? $this->model::TYPE_USER,
+            'type' => $data['type'] ?? User::TYPE_USER,
             'first_name' => $data['first_name'] ?? null,
             'last_name' => $data['last_name'] ?? null,
             'name' => $data['name'] ?? $data['first_name'].' '.$data['last_name'],

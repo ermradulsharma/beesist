@@ -95,11 +95,13 @@ class ScheduleShowingTable extends DataTableComponent
                 return Property::whereIn('id', $entityIds)->whereRaw("FIND_IN_SET('For Rent', prop_status) > 0");
             }
 
-            if ($this->account_id && $user->hasRole('Property Owner')) {
+            if ($this->account_id && $user->isOwner()) {
                 return Property::where('user_id', $this->account_id)->whereRaw("FIND_IN_SET('For Rent', prop_status) > 0");
-            } elseif ($user->hasRole('Agent')) {
+            } elseif ($user->isAgent()) {
                 return Property::whereIn('prop_agents', [$user->id])->whereRaw("FIND_IN_SET('For Rent', prop_status) > 0");
             }
+
+            return Property::query()->whereRaw('1=0');
         }
     }
 }

@@ -53,7 +53,7 @@ trait UserAttribute
             return 'None';
         }
 
-        return collect($this->getRoleNames())->each(function ($role) {
+        return collect($this->getRoleNames())->map(function ($role) {
             return ucwords($role);
         })->implode('<br/>');
     }

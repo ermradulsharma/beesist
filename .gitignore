@@ -1,55 +1,75 @@
-# Beesist - .gitignore
+##########################################################################
+# Beesist .gitignore — Laravel 11 Standard
+# Ref: https://github.com/laravel/laravel/blob/11.x/.gitignore
+##########################################################################
 
-# ----------------------------------------------------------------------
+# -----------------------------------------------------------------------
 # Core Laravel
-# ----------------------------------------------------------------------
-/vendor
+# -----------------------------------------------------------------------
+/.phpunit.cache
 /node_modules
+/public/build
 /public/hot
 /public/storage
-/public/build
-/public/mix-manifest.json
 /storage/*.key
+/storage/pail
+/vendor
 .env
-.env.*
+.env.backup
+.env.production
+*.env
 !.env.example
-.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+docker/
 
-# ----------------------------------------------------------------------
-# Modules & Plugins
-# ----------------------------------------------------------------------
-/Modules/*/assets
-modules_statuses.json
+# -----------------------------------------------------------------------
+# Modular Architecture (nwidart/laravel-modules)
+# -----------------------------------------------------------------------
+/Modules/*/node_modules
+/Modules/*/vendor
+/Modules/*/public/hot
+/Modules/*/public/build
 
-# ----------------------------------------------------------------------
+# -----------------------------------------------------------------------
 # Storage & Generated Files
-# ----------------------------------------------------------------------
-/storage/app/public/
-/storage/framework/cache/data/
-/storage/framework/views
+# -----------------------------------------------------------------------
+/storage/app/public
+/storage/framework/cache/data
 /storage/framework/sessions
 /storage/framework/testing
+/storage/framework/views
 /storage/logs/*.log
 /storage/debugbar
 
-# ----------------------------------------------------------------------
-# IDE & Tooling
-# ----------------------------------------------------------------------
-.idea/
-.vscode/
-.fleet/
-.zed/
+# -----------------------------------------------------------------------
+# Test / Coverage Artifacts
+# -----------------------------------------------------------------------
+.phpunit.result.cache
+/.phpunit.cache
+/.php-cs-fixer.cache
+/.php_cs.cache
+/coverage
+/coverage.xml
+/phpunit-coverage
+
+# -----------------------------------------------------------------------
+# IDE & Editor Tooling
+# -----------------------------------------------------------------------
+/.idea
+/.vscode
+/.fleet
+/.zed
 *.sublime-project
 *.sublime-workspace
 .phpstorm.meta.php
 _ide_helper.php
 _ide_helper_models.php
-.php-cs-fixer.cache
-.php_cs.cache
 
-# ----------------------------------------------------------------------
-# OS Specific
-# ----------------------------------------------------------------------
+# -----------------------------------------------------------------------
+# OS Generated Files
+# -----------------------------------------------------------------------
 .DS_Store
 .DS_Store?
 ._*
@@ -57,38 +77,49 @@ _ide_helper_models.php
 .Trashes
 ehthumbs.db
 Thumbs.db
+desktop.ini
 
-# ----------------------------------------------------------------------
-# Build, Logs & temporary
-# ----------------------------------------------------------------------
-npm-debug.log
-yarn-error.log
-error_log
-error.log
+# -----------------------------------------------------------------------
+# Build, Logs & Temporary
+# -----------------------------------------------------------------------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 *.log
 *.tmp
-/coverage
-coverage.xml
+*.bak
+*.swp
+*.cache
+error_log
 
-# ----------------------------------------------------------------------
-# User Uploads
-# ----------------------------------------------------------------------
+# -----------------------------------------------------------------------
+# Public Compiled Assets (Laravel Mix / Vite generated)
+# -----------------------------------------------------------------------
+/public/css
+/public/js
+/public/mix-manifest.json
+
+# -----------------------------------------------------------------------
+# Public Sensitive / Server-specific Files
+# -----------------------------------------------------------------------
+/public/php.ini
+/public/.user.ini
+/public/web.config
+/public/mailtest.php
+/public/error_log
+
+# -----------------------------------------------------------------------
+# User Uploads (keep placeholder)
+# -----------------------------------------------------------------------
 /public/uploads/*
 !/public/uploads/.gitkeep
 
-# ----------------------------------------------------------------------
-# Environment & Local Configurations
-# ----------------------------------------------------------------------
-Homestead.json
-Homestead.yaml
-auth.json
-.fleet
-.env.backup
-output.txt
-routes.json
-
-# ----------------------------------------------------------------------
-# Database / Backups
-# ----------------------------------------------------------------------
+# -----------------------------------------------------------------------
+# Database / Backups (never commit)
+# -----------------------------------------------------------------------
 *.sql
 *.sqlite
+*.sqlite3
+*.db
+/database/*.sqlite
+/database/*.sqlite3

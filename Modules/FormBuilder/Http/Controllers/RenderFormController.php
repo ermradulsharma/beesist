@@ -7,6 +7,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\FormBuilder\Entities\Form;
 use Modules\FormBuilder\Entities\Helper;
+use Illuminate\Support\Facades\Auth;
 use Throwable;
 
 class RenderFormController extends Controller
@@ -60,7 +61,7 @@ class RenderFormController extends Controller
                 }
             }
 
-            $user_id = auth()->user()->id ?? null;
+            $user_id = Auth::id();
 
             $form->submissions()->create([
                 'user_id' => $user_id,

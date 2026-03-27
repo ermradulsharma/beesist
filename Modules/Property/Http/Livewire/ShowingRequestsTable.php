@@ -165,9 +165,11 @@ class ShowingRequestsTable extends DataTableComponent
 
                 return ShowingApplication::whereIn('property_id', $entityIds);
             }
-            if ($user->hasRole('Agent')) {
+            if ($user->isAgent()) {
                 return ShowingApplication::whereIn('agent_id', [$user->id]);
             }
+
+            return ShowingApplication::query()->whereRaw('1=0');
         }
     }
 

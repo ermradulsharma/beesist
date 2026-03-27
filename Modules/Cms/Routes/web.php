@@ -86,7 +86,7 @@ Route::domain(config('app.domain'))->group(function () {
     // Manager Routes
     Route::group(['prefix' => 'manager', 'as' => 'manager.', 'middleware' => 'manager'], function () {
         Route::group(['prefix' => 'cms', 'as' => 'cms.'], function () {
-            cmsRoutes('admin');
+            cmsRoutes('manager');
         });
     });
 

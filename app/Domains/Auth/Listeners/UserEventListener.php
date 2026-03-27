@@ -21,7 +21,7 @@ class UserEventListener
         // Update the logging in users time & IP
         $event->user->update([
             'last_login_at' => now(),
-            'last_login_ip' => request()->getClientIp(),
+            'last_login_ip' => request()->ip(),
         ]);
     }
 
@@ -89,42 +89,42 @@ class UserEventListener
     {
         $events->listen(
             UserLoggedIn::class,
-            'App\Domains\Auth\Listeners\UserEventListener@onLoggedIn'
+            [self::class, 'onLoggedIn']
         );
 
         $events->listen(
             PasswordReset::class,
-            'App\Domains\Auth\Listeners\UserEventListener@onPasswordReset'
+            [self::class, 'onPasswordReset']
         );
 
         $events->listen(
             UserCreated::class,
-            'App\Domains\Auth\Listeners\UserEventListener@onCreated'
+            [self::class, 'onCreated']
         );
 
         $events->listen(
             UserUpdated::class,
-            'App\Domains\Auth\Listeners\UserEventListener@onUpdated'
+            [self::class, 'onUpdated']
         );
 
         $events->listen(
             UserDeleted::class,
-            'App\Domains\Auth\Listeners\UserEventListener@onDeleted'
+            [self::class, 'onDeleted']
         );
 
         $events->listen(
             UserRestored::class,
-            'App\Domains\Auth\Listeners\UserEventListener@onRestored'
+            [self::class, 'onRestored']
         );
 
         $events->listen(
             UserDestroyed::class,
-            'App\Domains\Auth\Listeners\UserEventListener@onDestroyed'
+            [self::class, 'onDestroyed']
         );
 
         $events->listen(
             UserStatusChanged::class,
-            'App\Domains\Auth\Listeners\UserEventListener@onStatusChanged'
+            [self::class, 'onStatusChanged']
         );
     }
 }

@@ -94,7 +94,7 @@ class AppointmentCalendar extends Component
     {
         $this->validate();
         $data = $this->only(['appointment_title', 'user_id', 'appointment_date', 'first_name', 'last_name', 'email', 'phone', 'location', 'unit_number', 'comments', 'type']);
-        $data['account_id'] = auth()->user()->id;
+        $data['account_id'] = Auth::id();
         if ($this->eventId) {
             Appointment::where('id', $this->eventId)->update($data);
             $subject = "Appointment Updated: {$data['appointment_title']} from " . config('app.name') . ".";
@@ -166,7 +166,7 @@ class AppointmentCalendar extends Component
     {
         $this->validate();
         $data = $this->only(['appointment_title', 'user_id', 'property_id', 'appointment_date', 'first_name', 'last_name', 'email', 'phone', 'comments', 'type']);
-        $data['account_id'] = auth()->user()->id;
+        $data['account_id'] = Auth::id();
         if ($this->eventId) {
             Appointment::where('id', $this->eventId)->update($data);
             $subject = "Inspection Updated: {$data['appointment_title']} from " . config('app.name') . ".";
@@ -290,7 +290,7 @@ class AppointmentCalendar extends Component
         $startDate = $this->startDate;
         $endDate = $this->endDate;
         $accountId = $this->accountId;
-        $events = Cache::remember('user-events-' . auth()->id() . '-' . base64_encode($startDate . $endDate . $accountId), 0/*now()->addHour()*/, function () use ($accountId) {
+        $events = Cache::remember('user-events-' . Auth::id() . '-' . base64_encode($startDate . $endDate . $accountId), 0/*now()->addHour()*/, function () use ($accountId) {
             $events = [];
             $global_events = $appointments = $inspections = [];
             $user = Auth::user();
@@ -389,7 +389,7 @@ class AppointmentCalendar extends Component
             foreach ($inspections as $appointment) {
                 $delete_btn = null;
                 $edit_btn = null;
-                if ($appointment->account_id == auth()->user()->id) {
+                if ($appointment->account_id == Auth::id()) {
                     $delete_btn = "<div><button type='button' class='btn btn-danger' wire:click='deleteAppointment({$appointment->id})' wire:confirm='Are you sure you want to delete this inspection?'><i class='fas fa-trash'></i> Delete</button></div>";
                     $edit_btn = "<div><button type='button' class='btn btn-success' wire:click='editAppointment({$appointment->id})' style='width: 84px;'><i class='fas fa-pen'></i> Edit </button></div>";
                 }
@@ -420,7 +420,7 @@ class AppointmentCalendar extends Component
 
     public function clearCache()
     {
-        Cache::forget('user-events-' . auth()->id() . '-' . base64_encode($this->startDate . $this->endDate . $this->accountId));
+        Cache::forget('user-events-' . Auth::id() . '-' . base64_encode($this->startDate . $this->endDate . $this->accountId));
     }
 
     public function render()
@@ -433,9 +433,9 @@ class AppointmentCalendar extends Component
             })->onlyActive()->select(['id', 'first_name', 'last_name', 'name'])->get();
             $properties = Property::where('status', 1)->get();
         } elseif (Auth::user()->hasManagerAccess()) {
-            $agent_ids = UserEntity::where('entity_key', 'Agent')->where('account_id', auth()->user()->id)->pluck('entity_value');
+            $agent_ids = UserEntity::where('entity_key', 'Agent')->where('account_id', Auth::id())->pluck('entity_value');
             $agents = User::whereIn('id', $agent_ids)->onlyActive()->select(['id', 'first_name', 'last_name', 'name'])->get();
-            $property_ids = UserEntity::where('entity_key', 'Property')->where('account_id', auth()->user()->id)->pluck('entity_value');
+            $property_ids = UserEntity::where('entity_key', 'Property')->where('account_id', Auth::id())->pluck('entity_value');
             $properties = Property::whereIn('id', $property_ids)->where('status', 1)->get();
         }
 

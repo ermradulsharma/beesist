@@ -46,7 +46,7 @@ class RentalEvaluation extends DataTableComponent
                 return '<div class="d-flex align-items-center">' . $sendReport . $deleteButton . '</div>';
             })->html(),
             Column::make('ID', 'id')->collapseAlways(),
-            Auth::user()->hasRole('Property Manager') ? '' : Column::make('Manager', 'userDetails.name')->sortable()->searchable(),
+            Auth::user()->isManager() ? '' : Column::make('Manager', 'userDetails.name')->sortable()->searchable(),
             // Column::make('Manager', 'userDetails.name')->sortable()->searchable(),
             Column::make('Address', 'address')->sortable()->searchable(),
             Column::make('Unit No', 'unit_no')->sortable()->searchable(),
@@ -113,11 +113,13 @@ class RentalEvaluation extends DataTableComponent
             if ($this->account_id && $user->hasManagerAccess()) {
                 return $this->model::where('account_id', $this->account_id);
             }
-            if ($this->account_id && $user->hasAgentAccess()) {
+            if ($this->account_id && $user->isAgent()) {
                 $accountId = UserEntity::where(['entity_key' => 'Agent', 'entity_value' => $this->account_id])->pluck('account_id');
 
                 return $this->model::whereIn('account_id', $accountId);
             }
+
+            return $this->model::query()->whereRaw('1=0');
         }
     }
 }

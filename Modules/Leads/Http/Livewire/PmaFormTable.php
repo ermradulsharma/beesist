@@ -140,10 +140,12 @@ class PmaFormTable extends DataTableComponent
             $query->where('account_id', $this->account_id);
         }
         $entityIds = $query->pluck('entity_value');
-        if ($this->account_id && Auth::user()->hasRole('Property Owner')) {
+        if ($this->account_id && Auth::user()->isOwner()) {
             return PropertyManagementAgreementForm::where('user_id', $this->account_id);
         } else {
             return PropertyManagementAgreementForm::whereIn('id', $entityIds);
         }
+
+        return PropertyManagementAgreementForm::query()->whereRaw('1=0');
     }
 }

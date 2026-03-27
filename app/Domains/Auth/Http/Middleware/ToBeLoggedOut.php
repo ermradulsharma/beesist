@@ -3,6 +3,7 @@
 namespace App\Domains\Auth\Http\Middleware;
 
 use Closure;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Class ToBeLoggedOut.
@@ -17,7 +18,7 @@ class ToBeLoggedOut
         if ($request->user() && $request->user()->to_be_logged_out) {
             $request->user()->update(['to_be_logged_out' => false]);
             session()->flush();
-            auth()->logout();
+            Auth::logout();
 
             return redirect()->route('frontend.auth.login');
         }

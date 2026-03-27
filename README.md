@@ -1,79 +1,148 @@
 <p align="center">
-  <img src="public/images/Beesist-Logo.png" alt="Beesist Logo" width="300">
+  <img src="public/images/Beesist-Logo.png" alt="Beesist Logo" width="280">
 </p>
 
-# Beesist - Modular Property Management Platform
+<h1 align="center">Beesist — Modular Property Management Platform</h1>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
-![PHP Version](https://img.shields.io/badge/php-%5E8.2-blue)
-![Laravel](https://img.shields.io/badge/laravel-%5E11.0-red)
-![Modules](https://img.shields.io/badge/architecture-Modular_Monolith-brightgreen)
+<p align="center">
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/PHP-%5E8.2-777BB4?logo=php&logoColor=white" alt="PHP 8.2+">
+  <img src="https://img.shields.io/badge/Laravel-11.x-FF2D20?logo=laravel&logoColor=white" alt="Laravel 11">
+  <img src="https://img.shields.io/badge/Livewire-3.x-4E56A6?logo=livewire&logoColor=white" alt="Livewire 3">
+  <img src="https://img.shields.io/badge/Architecture-Modular_Monolith-10B981" alt="Modular Monolith">
+</p>
 
-**Beesist** is a state-of-the-art Property Management System (PMS) designed for landlords, property managers, and real estate agents. It provides a comprehensive suite of tools to manage properties, buildings, rental applications, and automated tenant communication through a scalable **Modular Monolith** architecture.
+<p align="center">
+  A production-ready Property Management System built on a clean <strong>Modular Monolith</strong> architecture — powering landlords, property managers, and real estate agents with an end-to-end operational suite.
+</p>
 
 ---
 
-## 🌟 Key Features
+## Table of Contents
+
+- [Overview](#-overview)
+- [Key Features](#-key-features)
+- [Architecture](#-architecture)
+- [User Portals & RBAC](#-user-portals--rbac)
+- [Tech Stack](#-tech-stack)
+- [Getting Started](#-getting-started)
+- [Environment Configuration](#-environment-configuration)
+- [Testing](#-testing)
+- [Contributing](#-contributing)
+- [Security](#-security)
+- [License](#-license)
+
+---
+
+## 🌟 Overview
+
+**Beesist** is a comprehensive Property Management System (PMS) designed with a **Domain-Driven, Modular** architecture. It provides a full-stack operational suite for managing properties, buildings, tenants, rental applications, and automated communications — all backed by role-based access control and a suite of third-party integrations.
+
+---
+
+## 🚀 Key Features
 
 ### 🏢 Property & Building Management
-
-- **Hierarchical Structure**: Manage multi-unit buildings and standalone properties.
-- **Media Library**: Rich media management for property photos and documents.
+- **Hierarchical Structure**: Manage multi-unit buildings, standalone properties, and units.
+- **Media Library**: Rich media management for property photos, floor plans, and legal documents.
 - **Performance Reports**: Automated generation and delivery of property performance metrics to owners.
+- **Showing Management**: Schedule, track, and follow up on property viewings with automated notifications.
 
 ### 📝 Leasing & Rental Applications
-
-- **Custom Form Builder**: Create tailored application forms and screening questions.
-- **End-to-End Workflow**: Manage applicants from initial inquiry to signed lease.
-- **Evaluation Tools**: Professional rental evaluation reports for prospective clients.
+- **Custom Form Builder**: Create tailored application forms, screening questions, and agreement templates.
+- **End-to-End Workflow**: Manage applicants from initial inquiry through to signed lease agreement.
+- **Digital Agreements**: Streamlined Property Management Agreement (PMA) and Tenancy Agreement flows with PDF generation via DOMPDF.
 
 ### 🤖 Automated Communication
+- **Lead Engagement**: Automated email sequences for lead follow-ups, inquiries, and nurturing.
+- **Showing Notifications**: Automated reminders and post-showing follow-ups per agent and applicant.
+- **Twilio Integration**: SMS/voice notifications for critical workflow events.
 
-- **Lead Engagement**: Automated email sequences for follow-ups and inquiries.
-- **Showing Notifications**: Automated reminders and follow-ups for property showings.
-- **Agreement Workflows**: Streamlined Property Management Agreement (PMA) and Tenancy Agreement flows with PDF generation.
+### 🌐 Multi-Portal & Subdomain Architecture
+- Unique subdomain portals for managers (e.g., `manager-slug.domain.com`) to showcase listings and manage their portfolio.
 
-### 🌐 Multi-Tenant Subdomain Portals
+### 💳 Subscription & Billing
+- **Stripe (Cashier)**: Full subscription lifecycle management, plan selection, and billing portal.
 
-- Unique subdomain portals for managers (e.g., `manager-slug.forrentcentral.com`) to showcase listings and manage their portfolio.
-
----
-
-## 🏗 Modular Architecture
-
-The system is built using [nwidart/laravel-modules](https://nwidart.com/laravel-modules), ensuring a clean separation of business logic across domain boundaries.
-
-| Module                | Responsibility                                                      |
-| :-------------------- | :------------------------------------------------------------------ |
-| **Property**          | Buildings, Units, Media, Showings, and Performance Reporting.       |
-| **RentalApplication** | Leasing workflows, Screening questions, and Application processing. |
-| **Leads**             | Lead tracking, PMA forms, and Rental evaluations.                   |
-| **Tenant**            | Tenant account management and digital Tenancy Agreements.           |
-| **FormBuilder**       | Core engine for creating dynamic forms and collecting submissions.  |
-| **Cms**               | Management of static pages, announcements, and email templates.     |
+### 🔐 Security & Authentication
+- **Two-Factor Authentication** via `laragear/two-factor`.
+- **Social Login** via Laravel Socialite (Google, etc.).
+- **User Impersonation** for admin debugging via `lab404/laravel-impersonate`.
+- **Password History Enforcement** — native NIST-aligned validation rules (no external package dependency).
+- **Activity Logging** via `spatie/laravel-activitylog`.
 
 ---
 
-## 👥 User Portals (RBAC)
+## 🏗 Architecture
 
-Powered by [spatie/laravel-permission](https://spatie.be/docs/laravel-permission), the system provides dedicated experiences for:
+Beesist is built on a **Modular Monolith** using [`nwidart/laravel-modules`](https://nwidart.com/laravel-modules) alongside a **Domain-Driven Design (DDD)** core in `app/Domains/`.
 
-- **👑 Admin**: Global oversight, module management, and system configuration.
-- **🏢 Manager**: Portfolio management, team oversight, and high-level reporting.
-- **🏠 Owner**: Direct view into property performance and financial summaries.
-- **💼 Agent**: Focused toolset for showing properties and converting leads.
+```
+beesist/
+├── app/
+│   ├── Domains/Auth/          # Auth domain: Models, Events, Listeners, Requests
+│   ├── Helpers/Global/        # Auto-loaded global helper functions
+│   └── Providers/             # Core service providers
+├── Modules/
+│   ├── Blog/                  # Blog & content publishing
+│   ├── Cms/                   # Static pages, announcements, email templates
+│   ├── FormBuilder/           # Dynamic form creation engine
+│   ├── Leads/                 # Lead tracking, PMA, rental evaluations
+│   ├── Property/              # Buildings, units, media, showings, reporting
+│   ├── RentalApplication/     # Leasing workflow & screening
+│   └── Tenant/                # Tenant accounts & tenancy agreements
+├── config/
+│   ├── boilerplate.php        # RBAC roles, password policy, feature flags
+│   └── modules.php            # Module system configuration
+└── stubs/                     # Custom generator stubs (modules, exports)
+```
+
+### Module Summary
+
+| Module | Responsibility |
+| :--- | :--- |
+| **Property** | Buildings, Units, Media, Showings, Performance Reporting |
+| **RentalApplication** | Leasing workflows, Screening questions, Application processing |
+| **Leads** | Lead tracking, PMA forms, Rental Evaluations |
+| **Tenant** | Tenant account management, Digital Tenancy Agreements |
+| **FormBuilder** | Core engine for dynamic forms and submission management |
+| **Cms** | Static pages, Announcements, Email Templates |
+| **Blog** | Blog posts, Categories, Publishing workflows |
+
+---
+
+## 👥 User Portals & RBAC
+
+Powered by [`spatie/laravel-permission`](https://spatie.be/docs/laravel-permission), the system provides dedicated, role-isolated experiences:
+
+| Role | Access Level | Key Capabilities |
+| :--- | :--- | :--- |
+| **👑 Administrator** | Global | System configuration, all modules, user management, impersonation |
+| **🏢 Manager** | Portfolio-wide | Property portfolio, team management, lead pipeline, reporting |
+| **🏠 Owner** | Property-scoped | Property performance, financial summaries, tenant details |
+| **💼 Agent** | Lead-scoped | Property showings, lead conversion, application review |
+| **🔑 Tenant** | Tenant-scoped | Digital agreements, account management |
 
 ---
 
 ## 🛠 Tech Stack
 
-- **Backend**: Laravel 11.x, PHP 8.2+
-- **Database**: MySQL/PostgreSQL (Production), SQLite (Testing)
-- **Frontend**: Livewire 3, Blade Components, Laravel Mix (Webpack)
-- **Tables**: Rappasoft Laravel Livewire Tables
-- **Payments**: Stripe (Laravel Cashier)
-- **SMS/Voice**: Twilio Integration
-- **Mailing**: SMTP with support for custom Email Templates and Markdown mailables.
+| Layer | Technology |
+| :--- | :--- |
+| **Backend Framework** | Laravel 11.x (PHP 8.2+) |
+| **Database** | MySQL / PostgreSQL (Production), SQLite (Testing) |
+| **Frontend (Server)** | Livewire 3.x, Blade Components |
+| **Data Tables** | Rappasoft Laravel Livewire Tables v3 |
+| **Build Tool** | Laravel Mix (Webpack) + Vite (modules) |
+| **Payments** | Stripe via Laravel Cashier |
+| **SMS / Voice** | Twilio |
+| **PDF Generation** | DomPDF (barryvdh/laravel-dompdf) |
+| **File Exports** | Maatwebsite Laravel Excel |
+| **Permissions** | Spatie Laravel Permission |
+| **Module System** | nwidart/laravel-modules v13 |
+| **2FA** | Laragear Two-Factor |
+| **Social Auth** | Laravel Socialite |
+| **Cache / Queue** | Redis (recommended) / Database |
 
 ---
 
@@ -81,81 +150,132 @@ Powered by [spatie/laravel-permission](https://spatie.be/docs/laravel-permission
 
 ### Prerequisites
 
-- PHP 8.2+
-- Composer 2.x
-- Node.js & NPM
-- MySQL/PostgreSQL
+- PHP **8.2+** with extensions: `pdo`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`
+- Composer **2.x**
+- Node.js **18+** & NPM / Yarn
+- MySQL **8.0+** or PostgreSQL **13+**
 
 ### Installation
 
-1. **Clone the repository**
+**1. Clone the repository**
+```bash
+git clone https://github.com/ermradulsharma/beesist.git
+cd beesist
+```
 
-    ```bash
-    git clone https://github.com/mradulsharma/beesist.git
-    cd beesist
-    ```
+**2. Install PHP dependencies**
+```bash
+composer install
+```
 
-2. **Install dependencies**
+**3. Install Node dependencies & compile assets**
+```bash
+npm install
+npm run dev
+```
 
-    ```bash
-    composer install
-    npm install
-    ```
+**4. Configure environment**
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-3. **Configure Environment**
+**5. Run database migrations & seeders**
+```bash
+php artisan migrate --seed
+```
 
-    ```bash
-    cp .env.example .env
-    php artisan key:generate
-    ```
+**6. Link storage & publish assets**
+```bash
+php artisan storage:link
+php artisan vendor:publish --tag=laravel-assets --force
+```
 
-4. **Required Configurations**
-   Update your `.env` file with the following:
+**7. Start the development server**
+```bash
+php artisan serve
+```
 
-    ```ini
-    # Stripe Credentials
-    STRIPE_KEY=your_public_key
-    STRIPE_SECRET=your_secret_key
+---
 
-    # Twilio Credentials
-    TWILIO_SID=your_sid
-    TWILIO_TOKEN=your_token
-    TWILIO_FROM=your_phone_number
+## ⚙ Environment Configuration
 
-    # Admin Email for Notifications
-    ADMIN_EMAIL=admin@example.com
-    ```
+Copy `.env.example` to `.env` and fill in the required values:
 
-5. **Run Migrations & Seeding**
+```ini
+# Application
+APP_NAME=Beesist
+APP_URL=http://localhost
+APP_ENV=local
 
-    ```bash
-    php artisan migrate --seed
-    ```
+# Database
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=beesist
+DB_USERNAME=root
+DB_PASSWORD=
 
-6. **Start Development Server**
+# Stripe (Cashier)
+STRIPE_KEY=pk_test_...
+STRIPE_SECRET=sk_test_...
 
-    ```bash
-    npm run dev
-    php artisan serve
-    ```
+# Twilio
+TWILIO_SID=AC...
+TWILIO_TOKEN=...
+TWILIO_FROM=+1...
+
+# Mail
+MAIL_MAILER=smtp
+MAIL_HOST=mailpit
+MAIL_PORT=1025
+MAIL_FROM_ADDRESS=hello@beesist.com
+
+# Feature Flags
+ENABLE_REGISTRATION=true
+ADMIN_REQUIRES_2FA=true
+PASSWORD_EXPIRES_DAYS=180
+PASSWORD_HISTORY=3
+```
 
 ---
 
 ## 🧪 Testing
 
-The project uses PHPUnit for feature and unit testing.
+The project uses **PHPUnit** with both Feature and Unit test suites.
 
 ```bash
-# Ensure pdo_sqlite is enabled in php.ini for testing
+# Run all tests
 php artisan test
+
+# Run with coverage report
+php artisan test --coverage
+
+# Run a specific test suite
+php artisan test --testsuite=Feature
+
+# Run a specific test file
+php artisan test tests/Feature/Auth/LoginTest.php
 ```
+
+> **Note**: Ensure `pdo_sqlite` is enabled in your `php.ini` for the in-memory SQLite test database.
 
 ---
 
 ## 🤝 Contributing
 
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for our development workflow.
+We welcome contributions! Please read our [CONTRIBUTING.md](CONTRIBUTING.md) guide to understand our development workflow, coding standards, and pull request process.
+
+---
+
+## 🔐 Security
+
+If you discover a security vulnerability, please review our [SECURITY.md](SECURITY.md) policy and report it responsibly. **Do not open public GitHub issues for security vulnerabilities.**
+
+---
 
 ## 📄 License
 
-Beesist is open-sourced software licensed under the [MIT license](LICENSE.md).
+Beesist is open-sourced software licensed under the [MIT License](LICENSE.md).
+
+Copyright © 2026 Beesist. All rights reserved.

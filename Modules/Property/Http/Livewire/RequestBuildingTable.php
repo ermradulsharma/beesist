@@ -97,18 +97,18 @@ class RequestBuildingTable extends DataTableComponent
             })->sortable(),
         ];
 
-        if (Auth::user()->hasAnyRole('Administrator', 'Property Manager')) {
+        if (Auth::user()->isManager() || Auth::user()->hasAllAccess()) {
             $columns[] = Column::make('Action')->label(function ($row) {
                 $buttons = '';
 
-                if (Auth::user()->hasRole('Administrator')) {
+                if (Auth::user()->hasAllAccess()) {
                     $viewButton = '<button type="button" class="btn btn-info btn-sm mr-2 view-btn" data-toggle="tooltip" title="View Request" wire:click="view('.$row->id.')"><i class="fas fa-eye"></i></button>';
                     $approveButton = '<a href="javascript:void(0)" data-toggle="tooltip" title="Approve Request" wire:confirm="Are You Sure? Want to approve" wire:click="approve('.$row->id.')" class="btn btn-success btn-sm approve_item mr-2"><i class="fas fa-check"></i></a>';
                     $declineButton = '<a href="javascript:void(0)" data-toggle="tooltip" title="Decline Request" wire:confirm="Are You Sure? Want to decline" wire:click="decline('.$row->id.')" class="btn btn-danger btn-sm mr-2"><i class="fas fa-ban"></i></a>';
                     $buttons .= $viewButton.$approveButton.$declineButton;
                 }
 
-                if (Auth::user()->hasRole('Property Manager')) {
+                if (Auth::user()->isManager()) {
                     $editButton = '<button type="button" class="btn btn-primary btn-sm mr-2 edit-btn" data-toggle="tooltip" title="Edit Request" wire:click="edit('.$row->id.')"><i class="fas fa-pen"></i></button>';
                     $cancelButton = '<a href="javascript:void(0)" title="Cancel Request" data-toggle="tooltip" wire:confirm="Are You Sure? Want to cancel" wire:click="cancel('.$row->id.')" class="btn btn-danger btn-sm mt-2 mr-2"><i class="fas fa-times"></i></a>';
                     $buttons .= $editButton.$cancelButton;
@@ -124,10 +124,11 @@ class RequestBuildingTable extends DataTableComponent
     public function builder(): Builder
     {
         $query = $this->model::query();
-        if (Auth::user()->hasAllAccess()) {
+        $user = Auth::user();
+        if ($user->hasAllAccess()) {
             return $query;
         } else {
-            if ($this->account_id && ! Auth::user()->hasAllAccess() && Auth::user()->hasRole('Property Manager')) {
+            if ($this->account_id && $user->isManager()) {
                 $query->where('user_id', $this->account_id);
             }
 

@@ -95,7 +95,7 @@ class TenantAgreementTable extends DataTableComponent
 
                 return '<div class="d-flex align-items-center">' . $buttons . '</div>';
             })->html(),
-            Auth::user()->hasRole('Property Manager') ? Column::make(__('Assign To'), 'property.agentDetail.name')->searchable() : Column::make(__('Managed By'))->label(function ($row) {
+            Auth::user()->isManager() ? Column::make(__('Assign To'), 'property.agentDetail.name')->searchable() : Column::make(__('Managed By'))->label(function ($row) {
                 return $row->userEntity->userDetails->name;
             }),
             Column::make(__('#Tenants'), 'number_tenants')->sortable(),
@@ -175,17 +175,19 @@ class TenantAgreementTable extends DataTableComponent
 
                 return $this->model::whereIn('prop_id', $entityIds);
             }
-            if ($user->hasRole('Property Owner')) {
+            if ($user->isOwner()) {
                 $entityIds = $query->pluck('entity_value');
                 $propertyIds = Property::whereIn('id', $entityIds)->whereIn('user_id', [$user->id])->pluck('id');
 
                 return $this->model::whereIn('prop_id', $propertyIds);
-            } elseif ($user->hasRole('Agent')) {
+            } elseif ($user->isAgent()) {
                 $entityIds = $query->pluck('entity_value');
                 $propertyIds = Property::whereIn('id', $entityIds)->whereIn('prop_agents', [$user->id])->pluck('id');
 
                 return $this->model::whereIn('prop_id', $propertyIds);
             }
+
+            return $this->model::query()->whereRaw('1 = 0');
         }
     }
 }

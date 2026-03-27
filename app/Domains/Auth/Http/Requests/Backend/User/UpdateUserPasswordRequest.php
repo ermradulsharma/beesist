@@ -35,7 +35,7 @@ class UpdateUserPasswordRequest extends FormRequest
                     'max:100',
                     new UnusedPassword((int) $this->segment(4)),
                 ],
-                Password::changePassword($this->email)
+                changePassword($this->email)
             ),
         ];
     }

@@ -30,13 +30,19 @@ use Spatie\Permission\Traits\HasRoles;
 /**
  * Class User.
  *
- * @method bool hasManagerAccess()
  * @method bool hasAllAccess()
+ * @method bool hasManagerAccess()
  * @method bool hasAgentAccess()
- * @method bool can(string $permission)
- * @method bool isManager()
+ * @method bool hasOwnerAccess()
+ * @method bool hasTenantAccess()
  * @method bool isMasterAdmin()
+ * @method bool isAdmin()
+ * @method bool isUser()
+ * @method bool isManager()
  * @method bool isAgent()
+ * @method bool isOwner()
+ * @method bool isTenant()
+ * @method bool can(string $permission)
  */
 class User extends Authenticatable implements MustVerifyEmail, TwoFactorAuthenticatable
 {
@@ -250,10 +256,7 @@ class User extends Authenticatable implements MustVerifyEmail, TwoFactorAuthenti
         return UserFactory::new();
     }
 
-    public function role(): BelongsTo
-    {
-        return $this->belongsTo(Role::class);
-    }
+
 
     public function getPropertyCountAttribute()
     {

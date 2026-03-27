@@ -201,9 +201,11 @@ class ScheduledShowingTable extends DataTableComponent
 
                 return PropertyShowing::whereIn('id', $entityIds);
             }
-            if ($user->hasRole('Agent')) {
+            if ($user->isAgent()) {
                 return PropertyShowing::whereIn('agent_id', [$user->id]);
             }
+
+            return PropertyShowing::query()->whereRaw('1=0');
         }
     }
 

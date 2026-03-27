@@ -69,13 +69,6 @@
       0 => 'Lab404\\Impersonate\\ImpersonateServiceProvider',
     ),
   ),
-  'langleyfoxall/laravel-nist-password-rules' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'LangleyFoxall\\LaravelNISTPasswordRules\\ServiceProvider',
-    ),
-  ),
   'laragear/two-factor' => 
   array (
     'providers' => 
@@ -149,13 +142,6 @@
     'providers' => 
     array (
       0 => 'Maatwebsite\\Excel\\ExcelServiceProvider',
-    ),
-  ),
-  'medicplus/laravel-timezone' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'MedicPlus\\LaravelTimezone\\LaravelTimezoneServiceProvider',
     ),
   ),
   'mhmiton/laravel-modules-livewire' => 
@@ -238,17 +224,6 @@
     'providers' => 
     array (
       0 => 'Tabuna\\Breadcrumbs\\BreadcrumbsServiceProvider',
-    ),
-  ),
-  'torann/geoip' => 
-  array (
-    'aliases' => 
-    array (
-      'GeoIP' => 'Torann\\GeoIP\\Facades\\GeoIP',
-    ),
-    'providers' => 
-    array (
-      0 => 'Torann\\GeoIP\\GeoIPServiceProvider',
     ),
   ),
 );

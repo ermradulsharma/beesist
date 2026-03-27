@@ -4,6 +4,7 @@ namespace App\Domains\Auth\Http\Controllers\Frontend\Auth;
 
 use App\Domains\Auth\Events\User\UserLoggedIn;
 use App\Domains\Auth\Services\UserService;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
 
 /**
@@ -28,11 +29,11 @@ class SocialController
     {
         $user = $userService->registerProvider(Socialite::driver($provider)->user(), $provider);
         if (! $user->isActive()) {
-            auth()->logout();
+            Auth::logout();
 
             return redirect()->route('frontend.auth.login')->withFlashDanger(__('Your account has been deactivated.'));
         }
-        auth()->login($user);
+        Auth::login($user);
         event(new UserLoggedIn($user));
 
         return redirect()->route(homeRoute());
